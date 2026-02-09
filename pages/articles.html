@@ -1,0 +1,104 @@
+<!-- Header Section -->
+<section class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-50 to-cyan-50 w-full -mx-4 sm:-mx-6 lg:-mx-8 min-h-80">
+    <div class="max-w-7xl mx-auto text-center animate-fade-in-up px-4 sm:px-6 lg:px-8">
+        <h1 class="text-5xl font-bold text-primary mb-4">Nos Articles & Missions</h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Découvrez en détail l'impact de nos actions humanitaires et les histoires inspirantes derrière chaque mission</p>
+    </div>
+</section>
+
+<!-- Filters -->
+<div x-data="articleData()">
+<section class="py-8 px-4 sm:px-6 lg:px-8 bg-white/50">
+    <div class="max-w-7xl mx-auto">
+        <div x-data="{ selectedTab: currentFilter || 'all' }" x-init="$watch('selectedTab', val => { currentFilter = val; currentPage = 1 })" class="w-full mb-4">
+            <div x-on:keydown.right.prevent="$focus.wrap().next()" x-on:keydown.left.prevent="$focus.wrap().previous()" class="flex gap-3 overflow-x-auto pb-2 border-b border-slate-300" role="tablist" aria-label="Filtres">
+                <button x-on:click="selectedTab = 'all'" x-bind:aria-selected="selectedTab === 'all'" x-bind:tabindex="selectedTab === 'all' ? '0' : '-1'" x-bind:class="selectedTab === 'all' ? 'font-bold text-blue-700 border-b-2 border-blue-700' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-slate-800 hover:text-black'" class="whitespace-nowrap rounded-sm px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelAll">Tous</button>
+
+                <button x-on:click="selectedTab = 'sante'" x-bind:aria-selected="selectedTab === 'sante'" x-bind:tabindex="selectedTab === 'sante' ? '0' : '-1'" x-bind:class="selectedTab === 'sante' ? 'font-bold text-green-600 border-b-2 border-green-600' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-green-600 hover:text-black'" class="whitespace-nowrap rounded-sm px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelSante">Santé</button>
+
+                <button x-on:click="selectedTab = 'education'" x-bind:aria-selected="selectedTab === 'education'" x-bind:tabindex="selectedTab === 'education' ? '0' : '-1'" x-bind:class="selectedTab === 'education' ? 'font-bold text-blue-600 border-b-2 border-blue-600' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-blue-600 hover:text-black'" class="whitespace-nowrap rounded-sm px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelEducation">Éducation</button>
+
+                <button x-on:click="selectedTab = 'urgence'" x-bind:aria-selected="selectedTab === 'urgence'" x-bind:tabindex="selectedTab === 'urgence' ? '0' : '-1'" x-bind:class="selectedTab === 'urgence' ? 'font-bold text-red-600 border-b-2 border-red-600' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-red-600 hover:text-black'" class="whitespace-nowrap rounded-sm px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelUrgence">Urgence</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Articles Grid -->
+<section class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- List View -->
+        <div class="space-y-6">
+            <template x-for="(mission, index) in getPaginatedArticles()" :key="mission.id">
+                <div class="stagger-item glass-effect rounded-2xl overflow-hidden hover-lift transition-smooth animate-fade-in-up">
+                    <div class="grid md:grid-cols-3 gap-0">
+                        <!-- Image -->
+                        <div class="h-48 md:h-auto md:aspect-square bg-gradient-to-br from-blue-400 to-cyan-300 flex items-center justify-center overflow-hidden group">
+                            <img :src="mission.emoji" :alt="mission.title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="md:col-span-2 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex gap-2 mb-3">
+                                    <span class="text-xs font-bold px-3 py-1 bg-blue-100 text-primary rounded-full" x-text="mission.category"></span>
+                                    <span class="text-xs font-semibold px-3 py-1 bg-gradient-primary text-white rounded-full">2024</span>
+                                </div>
+                                
+                                <h2 class="text-2xl font-bold text-primary mb-3" x-text="mission.title"></h2>
+                                <p class="text-gray-600 text-base mb-4 line-clamp-3" x-text="mission.fullDescription"></p>
+                                
+                                <!-- Additional Info -->
+                                <div class="grid grid-cols-2 gap-4 mb-4 py-4 border-t border-b border-gray-200">
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1c71d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block w-4 h-4 mr-1 align-text-bottom" aria-hidden="true">
+                                                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                                                <circle cx="12" cy="10" r="3"/>
+                                            </svg>
+                                            Localisation
+                                        </p>
+                                        <p class="font-semibold text-primary text-sm" x-text="mission.location"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Button -->
+                            <div class="flex gap-2 pt-2">
+                                <a :href="'/?page=article-detail&id=' + mission.id" class="whitespace-nowrap rounded-sm bg-blue-700 border border-blue-700 px-4 py-2 text-sm font-medium tracking-wide text-white transition hover:opacity-75 hover-scale">
+                                    Lire plus
+                                </a>
+                                <button class="whitespace-nowrap rounded-sm bg-slate-100 border border-slate-100 px-4 py-2 text-sm font-medium tracking-wide text-black transition hover:opacity-75">
+                                    Partager
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Pagination -->
+        <div x-show="getTotalPages() > 1" class="flex items-center justify-center gap-2 mt-12">
+            <button @click="currentPage = currentPage > 1 ? currentPage - 1 : 1" :disabled="currentPage === 1" class="whitespace-nowrap rounded-sm bg-slate-100 border border-slate-100 px-4 py-2 text-sm font-medium tracking-wide text-black transition hover:opacity-75 disabled:opacity-50 disabled:cursor-not-allowed">
+                ← Précédent
+            </button>
+            
+            <template x-for="page in getTotalPages()" :key="page">
+                <button @click="currentPage = page" :class="currentPage === page ? 'bg-blue-700 border-blue-700 text-white' : 'bg-slate-100 border-slate-100 text-black'" class="whitespace-nowrap rounded-sm border px-3 py-2 text-sm font-medium tracking-wide transition hover:opacity-75">
+                    <span x-text="page"></span>
+                </button>
+            </template>
+            
+            <button @click="currentPage = currentPage < getTotalPages() ? currentPage + 1 : getTotalPages()" :disabled="currentPage === getTotalPages()" class="whitespace-nowrap rounded-sm bg-slate-100 border border-slate-100 px-4 py-2 text-sm font-medium tracking-wide text-black transition hover:opacity-75 disabled:opacity-50 disabled:cursor-not-allowed">
+                Suivant →
+            </button>
+        </div>
+
+        <!-- Empty State -->
+        <div x-show="getFilteredArticles().length === 0" class="text-center py-16">
+            <p class="text-xl text-gray-600">Aucun article trouvé pour ce filtre.</p>
+        </div>
+    </div>
+</section>
+</div>

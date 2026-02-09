@@ -1,0 +1,153 @@
+<!-- Breadcrumb -->
+<div x-data="articleDetailData()" x-init="init()">
+
+
+<!-- Article Detail -->
+<template x-if="article">
+    <article class="px-4 sm:px-6 lg:px-8 animate-fade-in-up">
+        <div class="max-w-4xl mx-auto">
+            <!-- Hero Section -->
+            <section class="py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-50 to-cyan-50 -mx-4 sm:-mx-6 lg:-mx-8 mb-8 min-h-80">
+                <div class="max-w-7xl mx-auto text-center animate-fade-in-up">
+                    <h1 class="text-4xl sm:text-6xl font-extrabold text-primary mb-6 leading-tight" x-text="article.title"></h1>
+                    <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-6" x-text="article.description"></p>
+                    
+                </div>
+            </section>
+
+            <!-- Featured Image -->
+            <div class="w-full h-96 bg-gradient-to-br from-blue-400 to-cyan-300 rounded-2xl flex items-center justify-center mb-8 text-9xl shadow-lg hover-lift overflow-hidden animate-fade-in-up">
+                <img :src="article.emoji" :alt="article.title" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+
+            <!-- Header - After Image -->
+            <div class="mb-8">
+                <div class="flex gap-2 mb-4">
+                    <span class="text-xs font-bold px-4 py-2 bg-blue-100 text-primary rounded-full" x-text="article.category"></span>
+                    <span class="text-xs font-bold px-4 py-2 bg-gradient-primary text-white rounded-full">2024</span>
+                </div>
+          
+                
+                <div class="flex flex-row flex-wrap items-center gap-2 sm:gap-4 text-gray-600 mb-6 text-xs sm:text-sm">
+                    <div class="flex items-center gap-1 hover-glow">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1c71d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 inline-block" aria-hidden="true">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span x-text="article.location"></span>
+                    </div>
+                    <span>|</span>
+                    <div class="flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                        </svg>
+                        <span>6 février 2024</span>
+                    </div>
+                    <span>|</span>
+                    <div class="flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+                        </svg>
+                        <span>Par l'équipe SCCF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article Content -->
+            <div class="prose prose-lg max-w-none space-y-6 mb-12 animate-fade-in-up text-justify">
+                <!-- Introduction -->
+                <section class="text-justify">
+                    <h2 class="text-3xl font-bold text-primary mb-4">À propos de cette mission</h2>
+                    <p class="text-gray-700 leading-relaxed" x-text="article.fullDescription"></p>
+                </section>
+
+                <!-- Context -->
+                <section class="text-justify">
+                    <h2 class="text-3xl font-bold text-primary mb-4">Contexte et enjeux</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Les communautés de cette région font face à des défis majeurs. Notre mission est de répondre à ces besoins critiques en mettant en place des solutions durables et efficaces. Grâce à notre approche holistique, nous prenons en compte les dimensions sociales, économiques et sanitaires.
+                    </p>
+                </section>
+
+                <!-- Impact -->
+                <section class="text-center">
+                    <h2 class="text-2xl font-bold text-primary mb-4">Filtrer par catégorie</h2>
+                    <div x-data="{ selectedTab: categoryFilter || 'all' }" x-init="$watch('selectedTab', val => { categoryFilter = val })" class="flex justify-center mb-6">
+                        <div x-on:keydown.right.prevent="$focus.wrap().next()" x-on:keydown.left.prevent="$focus.wrap().previous()" class="flex gap-2 overflow-x-auto border-b border-gray-200 pb-2" role="tablist" aria-label="Filtres article">
+                            <button x-on:click="selectedTab = 'all'" x-bind:aria-selected="selectedTab === 'all'" x-bind:tabindex="selectedTab === 'all' ? '0' : '-1'" x-bind:class="selectedTab === 'all' ? 'font-bold text-blue-700 border-b-2 border-blue-700' : 'text-gray-600 font-medium hover:border-b-2 hover:border-b-slate-800 hover:text-black'" class="px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelAll">Toutes</button>
+                            <button x-on:click="selectedTab = 'sante'" x-bind:aria-selected="selectedTab === 'sante'" x-bind:tabindex="selectedTab === 'sante' ? '0' : '-1'" x-bind:class="selectedTab === 'sante' ? 'font-bold text-green-600 border-b-2 border-green-600' : 'text-gray-600 font-medium hover:border-b-2 hover:border-b-slate-800 hover:text-black'" class="px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelSante">Santé</button>
+                            <button x-on:click="selectedTab = 'education'" x-bind:aria-selected="selectedTab === 'education'" x-bind:tabindex="selectedTab === 'education' ? '0' : '-1'" x-bind:class="selectedTab === 'education' ? 'font-bold text-blue-600 border-b-2 border-blue-600' : 'text-gray-600 font-medium hover:border-b-2 hover:border-b-slate-800 hover:text-black'" class="px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelEducation">Éducation</button>
+                            <button x-on:click="selectedTab = 'urgence'" x-bind:aria-selected="selectedTab === 'urgence'" x-bind:tabindex="selectedTab === 'urgence' ? '0' : '-1'" x-bind:class="selectedTab === 'urgence' ? 'font-bold text-red-600 border-b-2 border-red-600' : 'text-gray-600 font-medium hover:border-b-2 hover:border-b-slate-800 hover:text-black'" class="px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelUrgence">Urgence</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Related Articles -->
+            <section class="animate-fade-in-up text-center">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-primary mb-2">Articles similaires</h2>
+                    <p class="text-gray-600">Découvrez d'autres missions de notre organisation</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 mx-auto" style="max-width: 100%;">
+                    <template x-for="(related, index) in getRelatedArticles()" :key="related.id">
+                        <a :href="'/?page=article-detail&id=' + related.id" class="stagger-item group cursor-pointer transition-all duration-300 hover:shadow-xl" :style="`animation-delay: ${index * 0.1}s`">
+                            <!-- Image Container -->
+                            <div class="relative h-48 bg-gradient-to-br from-blue-400 to-cyan-300 rounded-2xl overflow-hidden mb-4 shadow-md group-hover:shadow-lg transition-shadow">
+                                <img :src="related.emoji" :alt="related.title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                <!-- Overlay -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                    <button class="w-full bg-white text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-opacity-90 transition">Lire plus</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Content -->
+                            <div class="p-4 bg-white rounded-xl border border-gray-100 group-hover:border-blue-200 transition-colors h-full flex flex-col hidden">
+                                <!-- Category Badge -->
+                                <div class="flex gap-2 mb-3 flex-wrap">
+                                    <span class="text-xs font-bold px-3 py-1 bg-blue-100 text-primary rounded-full capitalize" x-text="related.category"></span>
+                                </div>
+                                
+                                <!-- Title -->
+                                <h3 class="font-bold text-primary mb-2 text-base line-clamp-2 group-hover:text-blue-600 transition-colors" x-text="related.title"></h3>
+                                
+                                <!-- Description -->
+                                <p class="text-sm text-gray-600 mb-4 line-clamp-2" x-text="related.description"></p>
+                                
+                                <!-- Meta Info -->
+                                <div class="mt-auto space-y-2 text-xs text-gray-600 pt-4 border-t border-gray-100">
+                                    <div class="flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1c71d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0" aria-hidden="true">
+                                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                                            <circle cx="12" cy="10" r="3"/>
+                                        </svg>
+                                        <span x-text="related.location"></span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1c71d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0" aria-hidden="true">
+                                            <path d="M2 21a8 8 0 0 1 10.821-7.487"/>
+                                            <path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>
+                                            <circle cx="10" cy="8" r="5"/>
+                                        </svg>
+                                        <span><strong x-text="related.beneficiaries"></strong> bénéficiaires</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </template>
+                </div>
+            </section>
+        </div>
+    </article>
+</template>
+
+<!-- Loading State -->
+<template x-if="!article">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="text-center">
+            <div class="w-16 h-16 rounded-full gradient-primary mx-auto mb-4 animate-pulse"></div>
+            <p class="text-gray-600 text-lg">Chargement de l'article...</p>
+        </div>
+    </div>
+</template>
+</div>

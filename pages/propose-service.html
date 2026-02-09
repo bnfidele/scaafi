@@ -1,0 +1,180 @@
+<!-- Propose Service Page -->
+<div x-data="proposeServiceComponent()" x-init="init()" class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    
+    <!-- Hero Section -->
+    <section class="relative py-16 md:py-24 bg-gradient-to-r from-primary/10 to-primary-light/10 border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-primary animate-fade-in-up">
+                     Proposez Votre un Service
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto animate-fade-in-up" style="animation-delay: 0.1s">
+                    Aidez la communauté en proposant vos talents et services. Chaque contribution compte!
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 mt-6">
+                    <span class="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm md:text-base font-semibold">Formulaire Simple</span>
+                    <span class="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm md:text-base font-semibold">Ciblé par Catégorie</span>
+                    <span class="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm md:text-base font-semibold">Impact Direct</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="py-12 md:py-16 lg:py-20">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Success Message -->
+            <div x-show="submitted" x-transition class="mb-6 p-4 md:p-6 bg-green-50 border-2 border-green-400 rounded-lg text-green-700 animate-bounce">
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <div>
+                        <h3 class="font-bold text-lg">Merci! 🎉</h3>
+                        <p>Votre proposition a été reçue avec succès. Nous vous contactons bientôt!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form @submit.prevent="submitForm" class="bg-white rounded-xl shadow-xl p-6 md:p-10 space-y-6">
+                
+                <!-- First Name & Last Name - Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                    <div>
+                        <label class="block text-sm md:text-base font-semibold text-gray-700 mb-2">
+                            Prénom <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            x-model="formData.firstName"
+                            required
+                            placeholder="Votre prénom"
+                            class="w-full px-4 py-3 md:py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-smooth"
+                        >
+                    </div>
+                    <div>
+                        <label class="block text-sm md:text-base font-semibold text-gray-700 mb-2">
+                            Nom <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            x-model="formData.lastName"
+                            required
+                            placeholder="Votre nom"
+                            class="w-full px-4 py-3 md:py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-smooth"
+                        >
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm md:text-base font-semibold text-gray-700 mb-2">
+                        Email <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                        type="email" 
+                        x-model="formData.email"
+                        required
+                        placeholder="votre.email@exemple.com"
+                        class="w-full px-4 py-3 md:py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-smooth"
+                    >
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="block text-sm md:text-base font-semibold text-gray-700 mb-2">
+                        Catégorie de Service <span class="text-red-500">*</span>
+                    </label>
+                    <select 
+                        x-model="formData.category"
+                        required
+                        class="w-full px-4 py-3 md:py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-smooth bg-white"
+                    >
+                        <option value="">-- Sélectionnez une catégorie --</option>
+                        <template x-for="category in categories" :key="category.id">
+                            <option :value="category.value">
+                                <span x-text="`${category.emoji} ${category.name}`"></span>
+                            </option>
+                        </template>
+                    </select>
+                </div>
+
+                <!-- Phone (Optional) -->
+                <div>
+                    <label class="block text-sm md:text-base font-semibold text-gray-700 mb-2">
+                        Téléphone <span class="text-gray-500 text-xs">(Optionnel)</span>
+                    </label>
+                    <input 
+                        type="tel" 
+                        x-model="formData.phone"
+                        placeholder="+243 XXX XXX XXX"
+                        class="w-full px-4 py-3 md:py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-smooth"
+                    >
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <label class="block text-sm md:text-base font-semibold text-gray-700 mb-2">
+                        Description du Service <span class="text-red-500">*</span>
+                    </label>
+                    <textarea 
+                        x-model="formData.message"
+                        required
+                        placeholder="Décrivez le service que vous proposez, vos compétences, votre expérience..."
+                        rows="6"
+                        class="w-full px-4 py-3 md:py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-smooth resize-none"
+                    ></textarea>
+                    <p class="text-xs md:text-sm text-gray-500 mt-2">
+                        <span x-text="formData.message.length"></span> / 500 caractères
+                    </p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button 
+                        type="submit"
+                        :disabled="isLoading"
+                        class="w-full py-3 md:py-4 px-6 bg-gradient-to-r from-primary to-primary-light text-white font-bold rounded-lg hover:shadow-lg transition-smooth disabled:opacity-75 disabled:cursor-not-allowed text-base md:text-lg hover-lift"
+                    >
+                        <span x-show="!isLoading" class="flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8m0 8l-6-2m6 2l6-2"></path>
+                            </svg>
+                            Proposer mon Service
+                        </span>
+                        <span x-show="isLoading" class="flex items-center justify-center gap-2">
+                            <svg class="animate-spin h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                                <path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Envoi en cours...
+                        </span>
+                    </button>
+                </div>
+
+            
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- Categories Info Section -->
+    <section class="py-12 md:py-16 lg:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary mb-12">
+                Les Catégories de Services
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <template x-for="category in categories" :key="category.id">
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-smooth">
+                        <h3 class="text-lg md:text-xl font-bold text-primary mb-2" x-text="category.name"></h3>
+                        <p class="text-gray-600 text-sm md:text-base" x-text="category.description"></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+</div>
