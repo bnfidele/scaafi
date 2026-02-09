@@ -205,10 +205,10 @@ export function contactFormComponent() {
         ],
         async submitForm() {
             this.isLoading = true;
-            // Préparer une copie du payload à envoyer vers l'API
+            // Préparer une copie du payload à envoyer vers l'API - concaténer prénom et nom
+            const fullName = `${this.formData.firstName} ${this.formData.lastName}`;
             const payload = {
-                firstName: this.formData.firstName,
-                lastName: this.formData.lastName,
+                name: fullName,
                 email: this.formData.email,
                 phone: this.formData.phone,
                 messageType: this.formData.messageType,
@@ -225,7 +225,7 @@ export function contactFormComponent() {
                 try {
                     const channelMessage = {
                         channel: payload.preferredChannel,
-                        text: `Nouveau contact: ${payload.firstName} ${payload.lastName} (${payload.email}, ${payload.phone})\nType: ${payload.messageType}\n\n${payload.message}`
+                        text: `Nouveau contact: ${fullName} (${payload.email}, ${payload.phone})\nType: ${payload.messageType}\n\n${payload.message}`
                     };
                     await apiService.postChannelMessage(channelMessage);
                     console.log('Message posté sur le canal:', channelMessage.channel);
@@ -243,7 +243,7 @@ export function contactFormComponent() {
                 try {
                     const channelMessage = {
                         channel: this.formData.sendVia || 'email',
-                        text: `Tentative d'envoi échouée mais message utilisateur: ${this.formData.firstName} ${this.formData.lastName} (${this.formData.email}, ${this.formData.phone})\nType: ${this.formData.messageType}\n\n${this.formData.message}`
+                        text: `Tentative d'envoi échouée mais message utilisateur: ${fullName} (${this.formData.email}, ${this.formData.phone})\nType: ${this.formData.messageType}\n\n${this.formData.message}`
                     };
                     await apiService.postChannelMessage(channelMessage);
                     console.log('Message posté sur le canal après échec d\'enregistrement:', channelMessage.channel);
