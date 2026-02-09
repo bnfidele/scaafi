@@ -13,21 +13,6 @@ export const apiClient = axios.create({
   },
 })
 
-// Intercepteur de requête
-apiClient.interceptors.request.use(
-  (config) => {
-    // Récupérer le token depuis .env
-    const token = import.meta.env.VITE_AUTH_TOKEN
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`
-    }
-    return config
-  },
-  (error) => {
-    return Promise.reject(error)
-  }
-)
-
 // Intercepteur de réponse
 apiClient.interceptors.response.use(
   (response) => response.data,
