@@ -1,0 +1,567 @@
+<!-- Hero Section -->
+<section id="accueil" class="relative min-h-screen pt-10 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <!-- Background decoration -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            <!-- Left Content -->
+            <div class="animate-fade-in-up">
+               
+                <h1 class="text-4xl md:text-6xl font-bold text-primary mb-6 leading-tight">
+                    Ensemble pour la <span class="gradient-primary bg-clip-text text-white">Communauté</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    Nous œuvrons à transformer des vies à travers des programmes humanitaires innovants et durables. Notre mission est d'apporter espoir et changement aux communautés les plus vulnérables. Depuis plus d'une décennie, nous mettons en œuvre des solutions adaptées aux réalités locales, en mettant l'accent sur l'éducation, la santé et l'autonomisation économique des populations que nous servons.
+                </p>
+
+                <div class="flex gap-4 mb-8">
+                    <button @click="scrollToSection('missions')" class="whitespace-nowrap rounded-sm bg-blue-700 border border-blue-700 px-4 py-2 text-sm font-medium tracking-wide text-slate-100 transition hover:opacity-75 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 active:opacity-100 active:outline-offset-0 disabled:opacity-75 disabled:cursor-not-allowed">
+                        Découvrir nos missions
+                    </button>
+                </div>
+
+                <!-- Stats Counter -->
+                <div class="grid grid-cols-3 gap-4 mb-8">
+                    <div class="stagger-item glass-effect p-4 rounded-xl text-center hover-lift">
+                        <div class="text-3xl font-bold text-primary" x-text="stats.beneficiaires">2,500</div>
+                        <div class="text-sm text-gray-600">Bénéficiaires</div>
+                    </div>
+                    <div class="stagger-item glass-effect p-4 rounded-xl text-center hover-lift">
+                        <div class="text-3xl font-bold text-cyan-600" x-text="stats.projets">45</div>
+                        <div class="text-sm text-gray-600">Projets</div>
+                    </div>
+                    <div class="stagger-item glass-effect p-4 rounded-xl text-center hover-lift">
+                        <div class="text-3xl font-bold text-green-600" x-text="stats.partenaires">12</div>
+                        <div class="text-sm text-gray-600">Partenaires</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Image -->
+            <div class="block relative">
+                <div class="absolute inset-0 gradient-primary rounded-3xl opacity-10 transform rotate-6"></div>
+                <div class="relative glass-effect p-8 rounded-3xl transform -rotate-3 hover-lift">
+                    <div class="aspect-square bg-gradient-to-br from-blue-400 to-cyan-300 rounded-2xl flex items-center justify-center">
+                        <svg class="w-48 h-48 text-white opacity-80" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Us Section -->
+<section id="apropos" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-50 to-cyan-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="animate-fade-in-up">
+                <h2 class="text-4xl md:text-6xl font-bold text-primary mb-6 leading-tight">À Propos de nous</h2>
+                <p class="text-lg text-gray-600 mb-4 leading-relaxed">
+                    Fondée en 2010, SCCF (Secours Chrétien pour la Communauté) est une organisation humanitaire chrétienne engagée à transformer les vies des communautés les plus vulnérables d'Afrique Centrale et Orientale.
+                </p>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    Notre mission est guidée par des valeurs fondamentales : l'intégrité, la compassion, l'autonomisation communautaire, la durabilité et la transparence. Nous croyons que le changement durable vient des communautés elles-mêmes.
+                </p>
+            </div>
+
+            <!-- Right Side - Values -->
+            <div class="space-y-4">
+                <template x-for="(value, index) in getValues()" :key="value.id">
+                    <div class="stagger-item glass-effect p-6 rounded-xl hover-lift">
+                        <div class="flex items-start gap-4">
+                            <div class="text-3xl animate-float" x-text="value.emoji"></div>
+                            <div>
+                                <h3 class="text-xl font-bold text-primary mb-2" x-text="value.name"></h3>
+                                <p class="text-gray-600 text-sm" x-text="value.description"></p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+            <template x-for="(stat, index) in getAboutStats()" :key="stat.id">
+                <div class="stagger-item glass-effect p-6 rounded-2xl text-center hover-lift animate-fade-in-up">
+                    <div class="text-4xl font-bold text-primary mb-2" x-text="stat.number"></div>
+                    <div class="text-sm text-gray-600" x-text="stat.label"></div>
+                </div>
+            </template>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Partners Slider Section -->
+<div id="partners-slider" class="w-full py-10 overflow-hidden bg-primary text-white" x-data="initPartnersSlider()">
+    <!-- Section Title -->
+    <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-white mb-4">Ils nous ont fait confiance</h2>
+        <p class="text-xl text-gray-200">Ensemble, nous construisons un avenir meilleur</p>
+    </div>
+
+    <!-- Container sans effet de fondu sur les bords -->
+    <div class="relative w-full max-w-screen-xl mx-auto">
+        <!-- Le Slider Animé -->
+        <div class="overflow-hidden flex">
+            <div class="flex gap-8 items-stretch animate-marquee whitespace-nowrap pr-8">
+                <!-- BOUCLE 1 : Liste originale -->
+                <template x-for="partner in getPartners()" :key="'a-' + partner.id">
+                    <div class="inline-flex flex-shrink-0 w-72">
+                        <div class="w-full rounded-xl p-6 flex flex-col items-center text-center hover-lift transition-all duration-300">
+                            <div class="text-6xl mb-3" x-text="partner.logo"></div>
+                            <h3 class="text-lg font-bold text-white mb-2" x-text="partner.name"></h3>
+                            <p class="text-sm text-gray-200" x-text="partner.description"></p>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- BOUCLE 2 : Duplication pour l'effet infini -->
+                <template x-for="partner in getPartners()" :key="'b-' + partner.id">
+                    <div class="inline-flex flex-shrink-0 w-72">
+                        <div class="w-full rounded-xl p-6 flex flex-col items-center text-center hover-lift transition-all duration-300">
+                            <div class="text-6xl mb-3" x-text="partner.logo"></div>
+                            <h3 class="text-lg font-bold text-white mb-2" x-text="partner.name"></h3>
+                            <p class="text-sm text-gray-200" x-text="partner.description"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- FAQ Section -->
+<section id="faq" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-primary mb-4">Questions Fréquentes</h2>
+            <p class="text-xl text-gray-600">Trouvez les réponses à vos questions</p>
+        </div>
+
+        <!-- FAQ Accordion - Penguin UI -->
+        <div x-data="{ selectedAccordionItem: null }" class="w-full divide-y divide-slate-300 overflow-hidden rounded-sm border border-slate-300 bg-slate-100/40 text-slate-700">
+            <template x-for="(faq, index) in faqs" :key="index">
+                <div>
+                    <button :id="`controlsAccordionItem${index}`" type="button" class="flex w-full items-center justify-between gap-4 bg-slate-100 p-4 text-left underline-offset-2 hover:bg-slate-100/75 focus-visible:bg-slate-100/75 focus-visible:underline focus-visible:outline-hidden transition" :aria-controls="`accordionItem${index}`" @click="selectedAccordionItem = selectedAccordionItem === index ? null : index" :class="selectedAccordionItem === index ? 'font-bold text-primary' : 'font-medium'" :aria-expanded="selectedAccordionItem === index ? 'true' : 'false'">
+                        <span x-text="faq.question" class="text-left"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor" class="size-5 shrink-0 transition" aria-hidden="true" :class="selectedAccordionItem === index ? 'rotate-180' : ''">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                        </svg>
+                    </button>
+                    <div x-cloak x-show="selectedAccordionItem === index" :id="`accordionItem${index}`" role="region" :aria-labelledby="`controlsAccordionItem${index}`" x-transition>
+                        <div class="p-4 text-sm sm:text-base text-gray-600">
+                            <p x-text="faq.answer"></p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Missions/Blog Section -->
+<section id="missions" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/50">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-16 flex justify-between items-start">
+            <div>
+                <h2 class="text-4xl font-bold text-primary mb-4">Nos Missions</h2>
+                <p class="text-xl text-gray-600">Découvrez l'impact de nos actions</p>
+            </div>
+            <a href="/?page=articles" class="btn-icon-primary rounded-full p-3 bg-primary hover:bg-primary-dark shadow-lg transition-all duration-300 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" title="Voir tous les articles">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Filters (Tabs) -->
+        <div x-data="{ selectedTab: missionFilter || 'all' }" x-init="$watch('selectedTab', val => { missionFilter = val; missionPage = 1 })" class="w-full mb-8">
+            <div x-on:keydown.right.prevent="$focus.wrap().next()" x-on:keydown.left.prevent="$focus.wrap().previous()" class="flex gap-2 overflow-x-auto border-b border-slate-300 pb-2" role="tablist" aria-label="Filtres">
+                <button x-on:click="selectedTab = 'all'" x-bind:aria-selected="selectedTab === 'all'" x-bind:tabindex="selectedTab === 'all' ? '0' : '-1'" x-bind:class="selectedTab === 'all' ? 'font-bold text-blue-700 border-b-2 border-blue-700' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-slate-800 hover:text-black'" class="flex h-min items-center gap-2 px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelAll">
+                    Tous
+                </button>
+
+                <button x-on:click="selectedTab = 'sante'" x-bind:aria-selected="selectedTab === 'sante'" x-bind:tabindex="selectedTab === 'sante' ? '0' : '-1'" x-bind:class="selectedTab === 'sante' ? 'font-bold text-green-600 border-b-2 border-green-600' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-green-600 hover:text-black'" class="flex h-min items-center gap-2 px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelSante">
+                    Santé
+                </button>
+
+                <button x-on:click="selectedTab = 'education'" x-bind:aria-selected="selectedTab === 'education'" x-bind:tabindex="selectedTab === 'education' ? '0' : '-1'" x-bind:class="selectedTab === 'education' ? 'font-bold text-blue-600 border-b-2 border-blue-600' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-blue-600 hover:text-black'" class="flex h-min items-center gap-2 px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelEducation">
+                    Éducation
+                </button>
+
+                <button x-on:click="selectedTab = 'urgence'" x-bind:aria-selected="selectedTab === 'urgence'" x-bind:tabindex="selectedTab === 'urgence' ? '0' : '-1'" x-bind:class="selectedTab === 'urgence' ? 'font-bold text-red-600 border-b-2 border-red-600' : 'text-slate-700 font-medium hover:border-b-2 hover:border-b-red-600 hover:text-black'" class="flex h-min items-center gap-2 px-4 py-2 text-sm" type="button" role="tab" aria-controls="tabpanelUrgence">
+                    Urgence
+                </button>
+            </div>
+        </div>
+
+        <!-- Missions Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <template x-for="(mission, index) in getPaginatedMissions()" :key="mission.id">
+                <div class="stagger-item glass-effect rounded-2xl overflow-hidden hover-lift cursor-pointer group animate-fade-in-up">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-cyan-300 flex items-center justify-center overflow-hidden">
+                        <img :src="mission.emoji" :alt="mission.title" class="w-full h-full object-cover group-hover:scale-125 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold px-3 py-1 bg-blue-100 text-primary rounded-full" x-text="mission.category"></span>
+                        <h3 class="text-xl font-bold text-primary mt-3 mb-2" x-text="mission.title"></h3>
+                        <p class="text-gray-600 text-sm mb-4" x-text="mission.fullDescription.length > 100 ? mission.fullDescription.substring(0, 100) + '...' : mission.fullDescription"></p>
+                        <a :href="'/?page=article-detail&id=' + mission.id" class="block w-full whitespace-nowrap rounded-sm bg-blue-700 border border-blue-700 px-4 py-2 text-sm font-medium tracking-wide text-slate-100 transition hover:opacity-75 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 active:opacity-100 active:outline-offset-0 disabled:opacity-75 disabled:cursor-not-allowed">
+                            Voir plus
+                        </a>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Pagination -->
+        <div x-show="getMissionsTotalPages() > 1" class="flex items-center justify-center gap-2 mt-12">
+            <button @click="missionPage = missionPage > 1 ? missionPage - 1 : 1" :disabled="missionPage === 1" class="whitespace-nowrap rounded-sm bg-slate-100 border border-slate-100 px-4 py-2 text-sm font-medium tracking-wide text-black transition hover:opacity-75 disabled:opacity-50 disabled:cursor-not-allowed">
+                ← Précédent
+            </button>
+            
+            <template x-for="page in getMissionsTotalPages()" :key="page">
+                <button @click="missionPage = page" :class="missionPage === page ? 'bg-blue-700 border-blue-700 text-white' : 'bg-slate-100 border-slate-100 text-black'" class="whitespace-nowrap rounded-sm border px-3 py-2 text-sm font-medium tracking-wide transition hover:opacity-75">
+                    <span x-text="page"></span>
+                </button>
+            </template>
+            
+            <button @click="missionPage = missionPage < getMissionsTotalPages() ? missionPage + 1 : getMissionsTotalPages()" :disabled="missionPage === getMissionsTotalPages()" class="whitespace-nowrap rounded-sm bg-slate-100 border border-slate-100 px-4 py-2 text-sm font-medium tracking-wide text-black transition hover:opacity-75 disabled:opacity-50 disabled:cursor-not-allowed">
+                Suivant →
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Carousel Section -->
+<section id="temoignages" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-cyan-50 to-blue-50" x-data="testimonialsCarousel()" @mouseenter="() => {}" @mouseleave="() => {}">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 animate-fade-in-up">
+            <h2 class="text-4xl font-bold text-primary mb-4">Témoignages </h2>
+            <p class="text-xl text-gray-600">Découvrez comment SCAAFI a changé les vies des communautés</p>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="relative">
+            <!-- Slides -->
+            <div class="overflow-hidden rounded-2xl">
+                <div class="flex transition-transform duration-500" :style="`transform: translateX(-${currentIndex * slidePercentage}%); gap: 1.5rem; padding: 1rem;`">
+                    <template x-for="(testimonial, index) in testimonials" :key="index">
+                        <div :class="slideWidthClass" class="flex-shrink-0 px-3">
+                            <div class="glass-effect h-full rounded-2xl p-8 hover-lift flex flex-col">
+                                <!-- Stars Rating -->
+                                <div class="flex gap-1 mb-4">
+                                    <template x-for="star in 5" :key="star">
+                                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                        </svg>
+                                    </template>
+                                </div>
+
+                                <!-- Quote Text -->
+                                <p class="text-gray-700 italic mb-6 flex-grow text-sm md:text-base">"<span x-text="testimonial.text"></span>"</p>
+
+                                <!-- Author Info -->
+                                <div class="flex items-center gap-4 pt-4 border-t border-gray-200">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-cyan-300 flex items-center justify-center text-white font-bold text-lg">
+                                        <span x-text="testimonial.name.charAt(0)"></span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-primary" x-text="testimonial.name"></div>
+                                        <div class="text-sm text-gray-600" x-text="testimonial.role"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-center gap-4 mt-8">
+                <button @click="prevSlide()" class="group relative w-12 h-12 rounded-full bg-blue-700 text-white hover:bg-blue-800 transition-all duration-300 flex items-center justify-center hover-lift">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+
+                <!-- Dot Indicators -->
+                <div class="flex items-center gap-2">
+                    <template x-for="(_, index) in maxSlides" :key="index">
+                        <button @click="currentIndex = index" :class="currentIndex === index ? 'bg-blue-700 scale-125' : 'bg-gray-300 hover:bg-gray-400'" class="w-2.5 h-2.5 rounded-full transition-all duration-300"></button>
+                    </template>
+                </div>
+
+                <button @click="nextSlide()" class="group relative w-12 h-12 rounded-full bg-blue-700 text-white hover:bg-blue-800 transition-all duration-300 flex items-center justify-center hover-lift">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section id="contact-form" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/50">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16 animate-fade-in-up">
+            <h2 class="text-4xl font-bold text-primary mb-4">Nous Contacter</h2>
+            <p class="text-xl text-gray-600">Envoyez-nous un message et nous vous répondrons rapidement</p>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="glass-effect rounded-2xl p-8 md:p-12 hover-lift" x-data="contactFormComponent()">
+            <!-- Success Message -->
+            <div x-show="submitted" x-transition class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200">
+                <div class="flex items-center gap-3 text-green-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div>
+                        <p class="font-bold">Message envoyé avec succès !</p>
+                        <p class="text-sm">Nous vous répondrons très bientôt.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form @submit.prevent="submitForm()" class="space-y-6">
+                <!-- Row 1: First and Last Name -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-primary mb-2">Prénom *</label>
+                        <input 
+                            type="text" 
+                            x-model="formData.firstName"
+                            required
+                            placeholder="Jean"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                        />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-primary mb-2">Nom *</label>
+                        <input 
+                            type="text"
+                            x-model="formData.lastName"
+                            required
+                            placeholder="Dupont"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                        />
+                    </div>
+                </div>
+
+                <!-- Row 2: Email and Phone -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-primary mb-2">Email *</label>
+                        <input 
+                            type="email"
+                            x-model="formData.email"
+                            required
+                            placeholder="jean@example.com"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                        />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-primary mb-2">Téléphone *</label>
+                        <input 
+                            type="tel"
+                            x-model="formData.phone"
+                            required
+                            placeholder="+243 700 000 000"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                        />
+                    </div>
+                </div>
+
+                <!-- Message Type -->
+                <div>
+                    <label class="block text-sm font-semibold text-primary mb-2">Type de Message *</label>
+                    <select 
+                        x-model="formData.messageType"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                    >
+                        <option value="consultation">Conseil/Consultation - Demandez notre expertise</option>
+                        <option value="humanitarian-aid">Aide Humanitaire - Demandez une assistance</option>
+                        <option value="partnership">Partenariat - Collaborons ensemble</option>
+                        <option value="donation">Donation - Soutenez nos projets</option>
+                        <option value="volunteer">Bénévolat - Rejoignez notre équipe</option>
+                        <option value="urgent">Situation Urgente - Besoin immédiat</option>
+                    </select>
+                </div>
+
+                <!-- Message Textarea -->
+                <div>
+                    <label class="block text-sm font-semibold text-primary mb-2">Votre Message *</label>
+                    <textarea 
+                        x-model="formData.message"
+                        required
+                        placeholder="Écrivez votre message ici..."
+                        rows="5"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Send Via Options -->
+                <div>
+                    <label class="block text-sm font-semibold text-primary mb-3">Moyen de contact préféré *</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <template x-for="option in sendOptions" :key="option.value">
+                            <label class="flex items-center p-4 rounded-xl border-2 cursor-pointer transition" :class="formData.sendVia === option.value ? 'border-blue-700 bg-blue-50' : 'border-gray-300 hover:border-gray-400'">
+                                <input 
+                                    type="radio"
+                                    :value="option.value"
+                                    x-model="formData.sendVia"
+                                    class="w-4 h-4 text-blue-700"
+                                />
+                                <span class="ml-3 font-medium text-gray-700" x-text="option.label"></span>
+                            </label>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button 
+                        type="submit"
+                        :disabled="isLoading"
+                        class="w-full whitespace-nowrap rounded-xl bg-blue-700 border border-blue-700 px-6 py-3 text-base font-semibold tracking-wide text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 active:opacity-100 disabled:opacity-75 disabled:cursor-not-allowed hover-lift"
+                    >
+                        <span x-show="!isLoading">Envoyer le Message</span>
+                        <span x-show="isLoading" class="inline-flex items-center">
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Envoi en cours...
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information & Map Section -->
+<section id="contact-info" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-50 to-cyan-50">
+    <div class="max-w-7xl mx-auto" x-data="contactInformationComponent()">
+        <div class="text-center mb-16 animate-fade-in-up">
+            <h2 class="text-4xl font-bold text-primary mb-4">Informations de Contact</h2>
+            <p class="text-xl text-gray-600">Retrouvez nos coordonnées et horaires d'ouverture</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Contact Information Cards -->
+            <div class="space-y-6">
+                <!-- Phone Card -->
+                <div class="glass-effect p-8 rounded-2xl hover-lift group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700 group-hover:bg-blue-700 group-hover:text-white transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-primary mb-2">Téléphone</h3>
+                            <p class="text-gray-600 mb-4" x-text="contactInfo.phone"></p>
+                            <button @click="callPhone()" class="inline-flex items-center gap-2 text-blue-700 hover:text-blue-900 font-semibold transition group">
+                                <span>Appeler maintenant</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Card -->
+                <div class="glass-effect p-8 rounded-2xl hover-lift group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-100 flex items-center justify-center text-cyan-700 group-hover:bg-cyan-700 group-hover:text-white transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m10 9 5 3.5L20 9"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-primary mb-2">Email</h3>
+                            <p class="text-gray-600 mb-4" x-text="contactInfo.email"></p>
+                            <button @click="sendEmail()" class="inline-flex items-center gap-2 text-blue-700 hover:text-blue-900 font-semibold transition group">
+                                <span>Envoyer un email</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Card -->
+                <div class="glass-effect p-8 rounded-2xl hover-lift group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-green-700 group-hover:bg-green-700 group-hover:text-white transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-primary mb-2">Adresse Physique</h3>
+                            <p class="text-gray-600 mb-4" x-text="contactInfo.address"></p>
+                            <button @click="openMap()" class="inline-flex items-center gap-2 text-blue-700 hover:text-blue-900 font-semibold transition group">
+                                <span>Voir sur la carte</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hours Card -->
+                <div class="glass-effect p-8 rounded-2xl hover-lift group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-purple-700 group-hover:bg-purple-700 group-hover:text-white transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-primary mb-2">Horaires</h3>
+                            <p class="text-gray-600" x-text="contactInfo.hours"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Card -->
+            <div class="h-full min-h-[500px] rounded-2xl overflow-hidden glass-effect hover-lift">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3993.3847299846364!2d29.232439576537166!3d-1.6844597986705756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19df65e5e5e5e5e5%3A0x5e5e5e5e5e5e5e5e!2sGoma%2C%20Democratic%20Republic%20of%20the%20Congo!5e0!3m2!1sfr!2sfr!4v1693830000000"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="w-full h-full"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+

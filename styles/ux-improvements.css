@@ -1,0 +1,361 @@
+/**
+ * UX Improvements - Améliorations d'Expérience Utilisateur
+ * Ce fichier contient des améliorations globales pour la cohérence et la fluidité
+ */
+
+/* ========================================
+   1. FEEDBACK UTILISATEUR & ANIMATIONS
+   ======================================== */
+
+/* States de bouton */
+button, a.btn {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+button:active, a.btn:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* Focus visible pour accessibilité */
+button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   2. LOADING & SKELETON STATES
+   ======================================== */
+
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeleton-line {
+    height: 16px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.skeleton-text {
+    height: 12px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   3. SECTION TRANSITIONS
+   ======================================== */
+
+section {
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+section.fade-in {
+    animation: fadeInSection 0.6s ease-out forwards;
+}
+
+@keyframes fadeInSection {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   4. FORM IMPROVEMENTS
+   ======================================== */
+
+input, textarea, select {
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+input:invalid:not(:placeholder-shown) {
+    border-color: #ef4444 !important;
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: #10b981 !important;
+}
+
+/* ========================================
+   5. CARD & ELEMENT HOVER STATES
+   ======================================== */
+
+.interactive-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+.interactive-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+}
+
+.interactive-card:active {
+    transform: translateY(-4px);
+}
+
+/* ========================================
+   6. EMPTY STATES
+   ======================================== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   7. ERROR & SUCCESS MESSAGES
+   ======================================== */
+
+.message {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+.message-success {
+    background-color: #ecfdf5;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.message-error {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+.message-info {
+    background-color: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e40af;
+}
+
+.message-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+/* ========================================
+   8. SCROLL IMPROVEMENTS
+   ======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Smooth scroll hints */
+.scroll-indicator {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ========================================
+   9. TOOLTIP & POPOVER
+   ======================================== */
+
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-content {
+    visibility: hidden;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.875rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltip-content {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ========================================
+   10. RESPONSIVE TEXT SCALING
+   ======================================== */
+
+@media (max-width: 640px) {
+    h1 { font-size: 1.875rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    p { font-size: 0.938rem; }
+}
+
+/* ========================================
+   11. SECTION BACKGROUNDS COHÉRENCE
+   ======================================== */
+
+section:nth-child(even) {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+section:nth-child(odd) {
+    background: rgba(59, 130, 246, 0.02);
+}
+
+/* ========================================
+   12. CONSISTENT SPACING
+   ======================================== */
+
+.section-container {
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: #4b5563;
+    margin-bottom: 3rem;
+}
+
+/* ========================================
+   13. LOADING ANIMATIONS
+   ======================================== */
+
+.spinner-small {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(30, 58, 138, 0.2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   14. CARD CONSISTENCY
+   ======================================== */
+
+.card {
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid rgba(30, 58, 138, 0.1);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(30, 58, 138, 0.3);
+    box-shadow: 0 10px 30px rgba(30, 58, 138, 0.1);
+}
+
+/* ========================================
+   15. TEXT SELECTION
+   ======================================== */
+
+::selection {
+    background-color: var(--primary);
+    color: white;
+}
+
+::-moz-selection {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* ========================================
+   16. LINK STYLES
+   ======================================== */
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+a:visited {
+    color: var(--primary-dark);
+}
+
+/* ========================================
+   17. PRINT STYLES
+   ======================================== */
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+}
