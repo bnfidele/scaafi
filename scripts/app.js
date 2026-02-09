@@ -3,7 +3,7 @@ import { apiService } from './api.js'
 
 // Données locales fallback
 const fallbackMissions = [
-    { id: 1, title: 'Program santé maternelle', category: 'sante', emoji: '🏥', description: 'Services maternels', fullDescription: 'Santé maternelle et infantile dans 15 villages' },
+    { id: 1, title: 'Program santé maternelle', category: name, emoji: '🏥', description: 'Services maternels', fullDescription: 'Santé maternelle et infantile dans 15 villages' },
     { id: 2, title: 'Éducation enfants', category: 'education', emoji: '📚', description: 'Accès à l\'éducation', fullDescription: 'Écoles et formation d\'enseignants' },
     { id: 3, title: 'Aide d\'urgence', category: 'urgence', emoji: '🆘', description: 'Crises humanitaires', fullDescription: 'Distribution alimentaire et médicale' },
     { id: 4, title: 'Eau potable', category: 'urgence', emoji: '💧', description: 'Puits et systèmes', fullDescription: 'Eau potable durable pour 20 communautés' }
@@ -211,7 +211,7 @@ export function contactFormComponent() {
                 name: fullName,
                 email: this.formData.email,
                 phone: this.formData.phone,
-                messageType: this.formData.messageType,
+                subject: this.formData.messageType,
                 message: this.formData.message,
                 preferredChannel: this.formData.sendVia || 'email'
             };

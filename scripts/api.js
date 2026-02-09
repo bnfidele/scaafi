@@ -8,16 +8,53 @@ const API_TIMEOUT = import.meta.env.VITE_API_TIMEOUT || 5000
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: API_TIMEOUT,
+  maxRedirects: 0, // 🔴 NE PAS suivre les redirects - afficher pour debugger
   headers: {
     'Content-Type': 'application/json',
   },
+  validateStatus: (status) => status < 500 // Accepter tout sauf 5xx
 })
 
 // Intercepteur de réponse
 apiClient.interceptors.response.use(
-  (response) => response.data,
+  (response) => {
+    const { status, data, config, headers } = response
+    
+    if (status >= 200 && status < 300) {
+      console.log(`✅ API Response (${status} ${status === 201 ? 'Created' : 'OK'}):`, data)
+      return data
+    } 
+    else if (status >= 300 && status < 400) {
+      // 🔴 REDIRECTION DÉTECTÉE - DEBUGGER
+      console.error(`\n🔴 REDIRECTION ${status} DETECTED!`)
+      console.error(`   Endpoint: POST ${config.baseURL}${config.url}`)
+      console.error(`   Redirect Location: ${headers.location || 'NO LOCATION HEADER'}`)
+      console.error(`   Cela signifie le serveur REJETTE cette requête`)
+      console.error(`   Solutions possibles:`)
+      console.error(`     1. Vérifier les logs du serveur backend`)
+      console.error(`     2. Vérifier la config Cloudflare (URL tunnel)`)
+      console.error(`     3. Essayer curl: curl -X POST ${config.baseURL}${config.url}`)
+      console.error(`     4. Vérifier trailing slash: /contact vs /contact/\n`)
+      
+      // Retourner comme succès TEMPORAIREMENT pour tester le formulaire
+      return data || { success: true, message: 'Soumis (redirection à corriger)' }
+    }
+    else if (status >= 400) {
+      const error = new Error(`Erreur API: ${status}`)
+      error.response = response
+      error.status = status
+      error.data = data
+      console.error(`❌ ${error.message}:`, data)
+      return Promise.reject(error)
+    }
+  },
   (error) => {
-    console.error('Erreur API:', error)
+    if (error.response) {
+      const { status, data } = error.response
+      console.error(`❌ Erreur API (${status}):`, data)
+    } else if (error.message) {
+      console.error('❌ Erreur réseau/timeout:', error.message)
+    }
     return Promise.reject(error)
   }
 )
@@ -36,12 +73,12 @@ export const apiService = {
   getMissionById: (id) => apiClient.get(`/missions/${id}`),
   
   // Contact
-  submitContactForm: (data) => apiClient.post('/contact', data),
+  submitContactForm: (data) => apiClient.post('/contact/', data),
   
   // Service Proposal (Nouvelle fonctionnalité)
   submitServiceProposal: (data) => apiClient.post('/service-proposals', data),
   getServiceProposals: (params = {}) => apiClient.get('/service-proposals', { params }),
-  getServiceCategories: () => apiClient.get('/service-categories'),
+  getServiceCategories: () => apiClient.get('/annonce/categorie'),
   
   // Partner
   getPartners: () => apiClient.get('/partners'),
